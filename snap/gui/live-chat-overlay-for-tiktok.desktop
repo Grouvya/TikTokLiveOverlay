@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Live Chat Overlay for TikTok
+Comment=Floating overlay for TikTok LIVE chat
+Exec=live-chat-overlay-for-tiktok
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Categories=Utility;

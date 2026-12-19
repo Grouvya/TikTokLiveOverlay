@@ -1,0 +1,88 @@
+{
+  "name": "tiktok-live-overlay",
+  "version": "1.0.6",
+  "description": "Always-on-top transparent popup overlay for displaying TikTok Live comments with Georgian & multilingual TTS narrator.",
+  "author": "Grouvya",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:icon": "electron generate-icon.js",
+    "build:store-assets": "electron generate-store-assets.js",
+    "build": "electron-builder --win nsis portable",
+    "build:installer": "electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable",
+    "build:linux": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "com.grouvya.livechatoverlay",
+    "productName": "Live Chat Overlay for TikTok",
+    "copyright": "Copyright © 2026 Grouvya",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "integrations.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Live Chat Overlay for TikTok",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "artifactName": "TikTokLiveOverlay-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "TikTokLiveOverlay.exe"
+    },
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "TikTokLiveOverlay-${version}.AppImage"
+    }
+  },
+  "dependencies": {
+    "msedge-tts": "^2.1.1",
+    "tiktok-live-connector": "^2.5.0"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.12"
+  }
+}

@@ -1,0 +1,45 @@
+name: live-chat-overlay-for-tiktok
+title: Live Chat Overlay for TikTok
+base: core24
+version: '1.0.6'
+summary: Floating overlay for TikTok LIVE chat
+icon: assets/icon.png
+description: |
+  Display TikTok LIVE comments and events in a customizable always-on-top
+  desktop overlay. Includes filters, click-through mode, and an optional
+  multilingual text-to-speech narrator. This is an unofficial application.
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+
+apps:
+  live-chat-overlay-for-tiktok:
+    command: opt/live-chat-overlay/tiktok-live-overlay --no-sandbox
+    desktop: meta/gui/live-chat-overlay-for-tiktok.desktop
+    extensions: [gnome]
+    plugs: [network, audio-playback, browser-support, shmem]
+
+plugs:
+  shmem:
+    interface: shared-memory
+    private: true
+
+parts:
+  app:
+    plugin: nil
+    source: .
+    build-snaps:
+      - node/22/stable
+    build-packages:
+      - libnss3
+    override-build: |
+      npm ci
+      npx electron-builder --linux dir --x64
+      mkdir -p "$CRAFT_PART_INSTALL/opt/live-chat-overlay"
+      cp -a dist/linux-unpacked/. "$CRAFT_PART_INSTALL/opt/live-chat-overlay/"
+      rm -f "$CRAFT_PART_INSTALL/opt/live-chat-overlay/chrome-sandbox"
+    stage-packages:
+      - libnss3
+      - libnspr4
+      - libxss1

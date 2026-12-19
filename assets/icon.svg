@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1C28"/>
+      <stop offset="100%" stop-color="#0B0C12"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#25F4EE"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FE2C55"/>
+    </linearGradient>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowPink" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded squircle app background -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)" stroke="url(#borderGrad)" stroke-width="14"/>
+
+  <!-- Cyan glitch-offset chat bubble -->
+  <path d="M138 148 H356 C382 148 402 168 402 194 V308 C402 334 382 354 356 354 H228 L160 404 V354 H138 C112 354 92 334 92 308 V194 C92 168 112 148 138 148 Z"
+        fill="none" stroke="#25F4EE" stroke-width="24" stroke-linejoin="round" filter="url(#glowCyan)" opacity="0.95"/>
+
+  <!-- Pink glitch-offset chat bubble -->
+  <path d="M156 164 H374 C400 164 420 184 420 210 V324 C420 350 400 370 374 370 H246 L178 420 V370 H156 C130 370 110 350 110 324 V210 C110 184 130 164 156 164 Z"
+        fill="none" stroke="#FE2C55" stroke-width="24" stroke-linejoin="round" filter="url(#glowPink)" opacity="0.95"/>
+
+  <!-- Crisp white main chat bubble -->
+  <path d="M147 156 H365 C391 156 411 176 411 202 V316 C411 342 391 362 365 362 H237 L169 412 V362 H147 C121 362 101 342 101 316 V202 C101 176 121 156 147 156 Z"
+        fill="#131520" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Chat comment lines inside bubble -->
+  <rect x="154" y="218" width="144" height="24" rx="12" fill="#25F4EE"/>
+  <rect x="154" y="264" width="204" height="24" rx="12" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="154" y="306" width="112" height="20" rx="10" fill="#FE2C55"/>
+
+  <!-- Live red dot badge -->
+  <circle cx="396" cy="116" r="34" fill="#FE2C55" stroke="#0B0C12" stroke-width="12"/>
+  <circle cx="396" cy="116" r="12" fill="#FFFFFF"/>
+</svg>

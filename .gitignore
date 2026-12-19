@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.snap
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+snap/.snapcraft/
+parts/
+prime/
+stage/
+store-assets/store-config.json
+store-assets/STORE_SUBMISSION_GUIDE.md
+build-store-msix.ps1

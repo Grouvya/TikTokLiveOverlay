@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Live Overlay</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="glass">
+  <div id="overlay" class="overlay">
+    <!-- Top Draggable Bar -->
+    <header class="titlebar">
+      <div class="status-group">
+        <span id="statusDot" class="status-dot idle"></span>
+        <span id="statusText" class="status-text">TikTok Live Overlay</span>
+        <span id="viewerBadge" class="stat-badge viewers hidden" title="Live viewers">
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
+            <path d="M8 3C4.5 3 1.7 5.2 1 8c.7 2.8 3.5 5 7 5s6.3-2.2 7-5c-.7-2.8-3.5-5-7-5zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-4.8A1.8 1.8 0 1 0 9.8 8 1.8 1.8 0 0 0 8 6.2z"/>
+          </svg>
+          <span id="viewerCount">0</span>
+        </span>
+        <span id="likeBadge" class="stat-badge likes hidden" title="Total likes">
+          <svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" aria-hidden="true">
+            <path d="M8 14s-5.5-3.4-6.7-6.7C.5 5 1.8 2.5 4.3 2.5c1.5 0 2.8.8 3.7 2 .9-1.2 2.2-2 3.7-2 2.5 0 3.8 2.5 3 4.8C13.5 10.6 8 14 8 14z"/>
+          </svg>
+          <span id="likeCount">0</span>
+        </span>
+        <span id="giftBadge" class="stat-badge gifts hidden" title="Gifts received">
+          🎁 <span id="giftCount">0</span>
+        </span>
+      </div>
+
+      <div class="controls">
+        <button id="btnDemo" class="icon-btn" title="Send test comment">Test</button>
+        <button id="btnMute" class="icon-btn" title="Mute / Unmute Narrator (Ctrl+Shift+M)">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a9 9 0 0 1 0 14"/>
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <button id="btnLock" class="icon-btn" title="Lock & enable click-through">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="11" width="14" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" title="Settings">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button id="btnHide" class="icon-btn" title="Hide to tray">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button id="btnQuit" class="icon-btn danger" title="Quit">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Locked Hint Pill -->
+    <div id="lockedPill" class="locked-pill hidden">
+      <span id="lockedViewerBadge" class="stat-badge viewers hidden" title="Live viewers">
+        <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
+          <path d="M8 3C4.5 3 1.7 5.2 1 8c.7 2.8 3.5 5 7 5s6.3-2.2 7-5c-.7-2.8-3.5-5-7-5zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-4.8A1.8 1.8 0 1 0 9.8 8 1.8 1.8 0 0 0 8 6.2z"/>
+        </svg>
+        <span id="lockedViewerCount">0</span>
+      </span>
+      <span id="lockedLikeBadge" class="stat-badge likes hidden" title="Total likes">
+        <svg viewBox="0 0 16 16" width="10" height="10" fill="currentColor" aria-hidden="true">
+          <path d="M8 14s-5.5-3.4-6.7-6.7C.5 5 1.8 2.5 4.3 2.5c1.5 0 2.8.8 3.7 2 .9-1.2 2.2-2 3.7-2 2.5 0 3.8 2.5 3 4.8C13.5 10.6 8 14 8 14z"/>
+        </svg>
+        <span id="lockedLikeCount">0</span>
+      </span>
+      <span id="lockedGiftBadge" class="stat-badge gifts hidden" title="Gifts received">
+        🎁 <span id="lockedGiftCount">0</span>
+      </span>
+      <span id="lockedCoinBadge" class="stat-badge coins hidden" title="Total gift coins">
+        🪙 <span id="lockedCoinCount">0</span>
+      </span>
+      <span id="lockedUptimeBadge" class="stat-badge uptime hidden" title="Session uptime">
+        ⏱ <span id="lockedUptimeVal">00:00</span>
+      </span>
+      <span>Click-through ON · Press <b id="lockedHotkeyLabel">Ctrl+Shift+L</b> to unlock</span>
+    </div>
+
+    <!-- Connect Bar -->
+    <form id="connectForm" class="connect-bar">
+      <div class="input-wrap">
+        <span class="at-prefix">@</span>
+        <input
+          id="usernameInput"
+          type="text"
+          placeholder="tiktok_username or live URL"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <select id="profileSelect" class="profile-select hidden" title="Saved streamer profiles"></select>
+      <button id="btnSaveProfile" type="button" class="icon-btn" title="Save / Remove streamer profile">★</button>
+      <button id="btnConnect" type="submit" class="primary-btn">Connect</button>
+    </form>
+
+    <!-- Clean 3-Tab Settings Panel -->
+    <section id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-tabs">
+        <button type="button" class="tab-btn active" data-tab="style">Style</button>
+        <button type="button" class="tab-btn" data-tab="chat">Chat &amp; System</button>
+        <button type="button" class="tab-btn" data-tab="narrator">Narrator (TTS)</button>
+      </div>
+
+      <!-- Tab: Style -->
+      <div class="tab-pane active" data-pane="style">
+        <div class="setting-row">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect" class="select-input">
+            <option value="glass">Dark Glass</option>
+            <option value="minimal">Minimal Floating Text</option>
+            <option value="cyber">Neon Cyber HUD</option>
+            <option value="compact">Compact Ticker</option>
+          </select>
+          <input id="accentColorInput" type="color" value="#fe2c55" title="Accent color" />
+        </div>
+        <div class="setting-row">
+          <label for="fontFamilySelect">Font</label>
+          <select id="fontFamilySelect" class="select-input">
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Arial">Arial</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Consolas">Consolas</option>
+            <option value="Impact">Impact</option>
+          </select>
+          <label for="outlineSelect">Outline</label>
+          <select id="outlineSelect" class="select-input" style="max-width:92px">
+            <option value="none">None</option>
+            <option value="soft">Soft</option>
+            <option value="strong">Strong</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="opacityRange">Opacity <span id="opacityVal">45%</span></label>
+          <input id="opacityRange" type="range" min="0" max="95" step="5" value="45" />
+        </div>
+        <div class="setting-row">
+          <label for="fontSizeRange">Size <span id="fontSizeVal">14px</span></label>
+          <input id="fontSizeRange" type="range" min="11" max="24" step="1" value="14" />
+        </div>
+        <div class="setting-checks">
+          <label class="checkbox-label"><input id="chkAutoFade" type="checkbox" /><span>Fade</span></label>
+          <input id="fadeSecondsInput" type="number" min="5" max="180" value="25" class="mini-num" />
+          <span class="muted">s</span>
+          <label class="checkbox-label"><input id="chkAutoHideQuiet" type="checkbox" /><span>Hide quiet</span></label>
+          <input id="quietSecondsInput" type="number" min="10" max="300" value="30" class="mini-num" />
+          <span class="muted">s</span>
+        </div>
+        <div class="setting-checks">
+          <label class="checkbox-label"><input id="chkTimestamps" type="checkbox" /><span>Timestamps</span></label>
+          <label class="checkbox-label"><input id="chkLockedUptime" type="checkbox" checked /><span>Locked Uptime</span></label>
+          <label class="checkbox-label"><input id="chkLockedCoins" type="checkbox" checked /><span>Locked Coins</span></label>
+        </div>
+        <div class="setting-row">
+          <label for="monitorSelect">Monitor</label>
+          <select id="monitorSelect" class="select-input"></select>
+          <div class="snap-grid">
+            <button type="button" class="secondary-btn snap-btn" data-corner="top-left">↖</button>
+            <button type="button" class="secondary-btn snap-btn" data-corner="top-right">↗</button>
+            <button type="button" class="secondary-btn snap-btn" data-corner="bottom-left">↙</button>
+            <button type="button" class="secondary-btn snap-btn" data-corner="bottom-right">↘</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Chat & System -->
+      <div class="tab-pane" data-pane="chat">
+        <div class="setting-checks">
+          <label class="checkbox-label"><input id="chkGifts" type="checkbox" checked /><span>Gifts</span></label>
+          <label class="checkbox-label"><input id="chkFollows" type="checkbox" checked /><span>Follows</span></label>
+          <label class="checkbox-label"><input id="chkShares" type="checkbox" /><span>Shares</span></label>
+          <label class="checkbox-label"><input id="chkLikes" type="checkbox" /><span>Likes</span></label>
+          <label class="checkbox-label"><input id="chkJoins" type="checkbox" /><span>Joins</span></label>
+          <label class="checkbox-label"><input id="chkEmotes" type="checkbox" checked /><span>Emotes</span></label>
+          <label class="checkbox-label"><input id="chkBadges" type="checkbox" checked /><span>Badges</span></label>
+          <label class="checkbox-label"><input id="chkHideBot" type="checkbox" /><span>Hide !cmds</span></label>
+        </div>
+        <div class="setting-row column">
+          <label for="highlightInput">Highlight keywords <span class="muted">(comma-separated)</span></label>
+          <input id="highlightInput" type="text" class="text-input" placeholder="?, @name" />
+        </div>
+        <div class="setting-row column">
+          <label for="blockedWordsInput">Blocked words</label>
+          <input id="blockedWordsInput" type="text" class="text-input" placeholder="spamword1, spamword2" />
+        </div>
+        <div class="setting-row column">
+          <div class="setting-row">
+            <label for="mutedUsersInput">Locally muted users</label>
+            <button id="btnUnmuteAll" type="button" class="secondary-btn">Unmute All</button>
+          </div>
+          <input id="mutedUsersInput" type="text" class="text-input" placeholder="user1, user2" />
+        </div>
+        <div class="setting-checks">
+          <label class="checkbox-label"><input id="chkAutoConnect" type="checkbox" /><span>Auto-connect</span></label>
+          <label class="checkbox-label"><input id="chkAutoReconnect" type="checkbox" checked /><span>Auto-reconnect</span></label>
+          <label class="checkbox-label"><input id="chkStartup" type="checkbox" /><span>Start with Windows</span></label>
+        </div>
+        <div class="hotkey-grid">
+          <div class="setting-row"><label for="hkLock">Lock</label><input id="hkLock" type="text" class="text-input" /></div>
+          <div class="setting-row"><label for="hkHide">Hide</label><input id="hkHide" type="text" class="text-input" /></div>
+          <div class="setting-row"><label for="hkMute">Mute</label><input id="hkMute" type="text" class="text-input" /></div>
+          <div class="setting-row"><label for="hkSkipTts">Skip TTS</label><input id="hkSkipTts" type="text" class="text-input" /></div>
+        </div>
+        <div id="hotkeyStatus" class="hotkey-status hidden"></div>
+        <div class="setting-row">
+          <input id="apiKeyInput" type="password" class="text-input" placeholder="Optional Euler Stream API key" autocomplete="off" />
+          <button id="btnClearChat" type="button" class="secondary-btn">Clear</button>
+          <button id="btnResetSettings" type="button" class="secondary-btn" title="Reset all settings to defaults">Reset</button>
+        </div>
+      </div>
+
+      <!-- Tab: Narrator (TTS) -->
+      <div class="tab-pane" data-pane="narrator">
+        <div class="setting-row">
+          <label for="ttsModeSelect">Mode</label>
+          <select id="ttsModeSelect" class="select-input">
+            <option value="off">Off</option>
+            <option value="all">All Comments &amp; Gifts</option>
+            <option value="gifts">Gifts Only</option>
+            <option value="command">Only !tts Messages</option>
+          </select>
+          <label class="checkbox-label"><input id="chkTtsFollow" type="checkbox" /><span>Follows</span></label>
+        </div>
+        <div class="setting-row">
+          <label for="ttsVoiceSelect">Voice</label>
+          <select id="ttsVoiceSelect" class="select-input">
+            <option value="">Auto (Georgian Neural + System)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="ttsRateRange">Speed <span id="ttsRateVal">1.05x</span></label>
+          <input id="ttsRateRange" type="range" min="0.7" max="1.8" step="0.05" value="1.05" />
+          <label class="muted">Cooldown</label>
+          <input id="ttsCooldownInput" type="number" min="0" max="60" value="2" class="mini-num" title="Per-user cooldown (seconds)" />
+          <span class="muted">s</span>
+        </div>
+        <div class="setting-row">
+          <label for="ttsAudienceSelect">Read From</label>
+          <select id="ttsAudienceSelect" class="select-input">
+            <option value="all">Everyone</option>
+            <option value="mod_gifter">Mods &amp; Gifters Only</option>
+            <option value="vip">VIP List Only</option>
+          </select>
+          <input id="ttsVipInput" type="text" class="text-input" placeholder="VIP @users (comma)" />
+        </div>
+        <div class="setting-checks">
+          <label class="checkbox-label"><input id="chkTtsStripEmoji" type="checkbox" checked /><span>Strip emojis/URLs</span></label>
+          <label class="checkbox-label"><input id="chkTtsSkipSpam" type="checkbox" checked /><span>Skip spam</span></label>
+          <label class="muted">Max</label>
+          <input id="ttsMaxCharsInput" type="number" min="30" max="300" value="140" class="mini-num" title="Max spoken characters" />
+          <span class="muted">ch</span>
+        </div>
+        <div class="setting-row">
+          <label for="ttsVolRange">Volume <span id="ttsVolVal">85%</span></label>
+          <input id="ttsVolRange" type="range" min="10" max="100" step="5" value="85" />
+          <button id="btnSkipTts" type="button" class="secondary-btn" title="Skip current message (Ctrl+Shift+S)">⏭ Skip</button>
+          <button id="btnTestTts" type="button" class="secondary-btn">Test</button>
+        </div>
+        <div class="setting-row column">
+          <label>Templates <span class="muted">({user}, {message}, {gift}, {count})</span></label>
+          <input id="ttsChatTplInput" type="text" class="text-input" placeholder="{user} says {message}" />
+          <input id="ttsGiftTplInput" type="text" class="text-input" placeholder="{user} sent {count} {gift}!" />
+          <input id="ttsFollowTplInput" type="text" class="text-input" placeholder="{user} just followed!" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Pinned Comment Banner -->
+    <div id="pinnedBanner" class="pinned-banner hidden">
+      <div class="pinned-tag">PINNED</div>
+      <div id="pinnedContent" class="pinned-content"></div>
+      <button id="btnUnpin" class="unpin-btn" title="Unpin comment">×</button>
+    </div>
+
+    <!-- Chat Feed -->
+    <main id="chatList" class="chat-list">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-title">Ready for TikTok Live</div>
+        <div class="empty-sub">
+          Enter any live creator's <b>@username</b> above and click <b>Connect</b>.<br/>
+          Press <b>Ctrl+Shift+L</b> for click-through mode over games.
+        </div>
+      </div>
+    </main>
+
+    <button id="scrollToBottom" class="scroll-pill hidden">↓ New comments</button>
+
+    <!-- Footer Credit & Donation Link -->
+    <footer class="app-footer">
+      <span>Created with &lt;3 by Grouvya!</span>
+      <button id="btnDonate" type="button" class="donate-link" title="https://www.revolut.me/grouvya">♥ Support / Donate</button>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
